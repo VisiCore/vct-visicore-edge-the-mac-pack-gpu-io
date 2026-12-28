@@ -2,15 +2,26 @@ id: default
 groups: {}
 comments: []
 routes:
-  - id: vct_example
-    name: vct_example
+  - id: vct_macos_wired_memory
+    name: vct_macos_wired_memory
     final: true
     disabled: false
-    pipeline: vct_example
-    description: Example events
+    pipeline: vct_macos_wired_memory
+    description: "macOS wired memory against the GPU wired ceiling, from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: datatype==C.vars.vct_datatype_example
+    filter: "__packsource=='vct-visicore-edge-the-mac-pack-gpu-io.macos_wired_memory'"
+    clones: []
+    output: __group
+  - id: vct_macos_macmon
+    name: vct_macos_macmon
+    final: true
+    disabled: false
+    pipeline: vct_macos_macmon
+    description: "macmon GPU frequency and utilization, per-rail power, temperatures, and RAM from the exec source"
+    enableOutputExpression: false
+    targetContext: group
+    filter: "__packsource=='vct-visicore-edge-the-mac-pack-gpu-io.macos_macmon'"
     clones: []
     output: __group
   - id: default
@@ -18,7 +29,7 @@ routes:
     final: true
     disabled: false
     pipeline: passthru
-    description: Events that no other Route matches
+    description: "Catch-all for events no other route matches."
     enableOutputExpression: false
     targetContext: group
     filter: "true"

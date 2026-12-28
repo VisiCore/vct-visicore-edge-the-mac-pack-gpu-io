@@ -1,18 +1,31 @@
-# Replace the example with your Sources. Ship every Source turned off.
 inputs:
-  vct_in_example:
-    type: file
-    description: Collects new lines from the example log.
+  vct_in_macos_macmon:
+    type: exec
+    description: Collects GPU, power, temperature, and memory readings from macmon.
     disabled: true
     sendToRoutes: true
-    mode: manual
-    interval: 10
-    path: /var/log/example
-    filenames:
-      - "*.log"
-    tailOnly: true
+    pqEnabled: false
+    streamtags: []
+    command: /opt/homebrew/bin/macmon pipe -s 1
+    scheduleType: interval
+    interval: 60
+    retries: 3
     metadata:
-      - name: datatype
-        value: C.vars.vct_datatype_example
       - name: __packsource
-        value: "'vct-visicore-edge-example-io.example'"
+        value: "'vct-visicore-edge-the-mac-pack-gpu-io.macos_macmon'"
+  vct_in_macos_wired_memory:
+    type: exec
+    description: Collects memory page counts and the GPU wired memory limit.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    command: /usr/bin/vm_stat && /usr/sbin/sysctl iogpu.wired_limit_mb
+    scheduleType: interval
+    interval: 60
+    retries: 3
+    breakerRulesets:
+      - Cribl - Do Not Break Ruleset
+    metadata:
+      - name: __packsource
+        value: "'vct-visicore-edge-the-mac-pack-gpu-io.macos_wired_memory'"
