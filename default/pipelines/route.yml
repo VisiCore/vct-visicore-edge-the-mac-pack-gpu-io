@@ -10,7 +10,7 @@ routes:
     description: "macOS wired memory against the GPU wired ceiling, from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__packsource=='vct-visicore-edge-the-mac-pack-gpu-io.macos_wired_memory'"
+    filter: __packsource==C.vars._vct_packsource_macos_wired_memory
     clones: []
     output: __group
   - id: vct_macos_macmon
@@ -21,7 +21,7 @@ routes:
     description: "macmon GPU frequency and utilization, per-rail power, temperatures, and RAM from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__packsource=='vct-visicore-edge-the-mac-pack-gpu-io.macos_macmon'"
+    filter: __packsource==C.vars._vct_packsource_macos_macmon
     clones: []
     output: __group
   - id: default
