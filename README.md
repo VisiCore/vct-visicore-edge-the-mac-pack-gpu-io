@@ -44,9 +44,12 @@ system.
 
 ### If you use Splunk
 
-Set `vct_enable_splunk_fields` to `true` to add an `index` and a `sourcetype`.
-The `sourcetype` is the same as `__packsource`. The index is `mac_perf` by
+Set `vct_enable_splunk_fields` to `true` to add an `index`. It is `mac_perf` by
 default; change it with `vct_index_performance`.
+
+This also sets the `sourcetype`, which is always the `datatype`. These events
+have no `datatype` by default. To set one, add a `datatype` field to
+the Source.
 
 ## Upgrades
 
