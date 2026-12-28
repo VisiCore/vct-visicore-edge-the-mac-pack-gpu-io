@@ -1,5 +1,10 @@
-vct_example:
-  id: vct_example
-  sampleName: vct_example.json
-  description: Example events, captured before any Pipeline.
+vct_macos_macmon:
+  id: vct_macos_macmon
+  sampleName: vct_macos_macmon.json
+  description: macmon output from a reference Mac.
+  numEvents: 20
+vct_macos_wired_memory:
+  id: vct_macos_wired_memory
+  sampleName: vct_macos_wired_memory.json
+  description: Wired memory output from a reference Mac.
   numEvents: 20
